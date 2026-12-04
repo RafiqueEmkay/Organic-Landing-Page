@@ -1,0 +1,3156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="COWHEAD – Pure Goodness. Timeless Taste. Discover traditional ghee and carefully selected dairy products in Bangladesh.">
+    <title>COWHEAD | Pure Goodness. Timeless Taste.</title>
+    
+    <!-- Google Fonts: Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & CSS VARIABLES
+           ========================================================================== */
+        :root {
+            --deep-brown: #5C3825;
+            --deep-brown-hover: #46291A;
+            --warm-cream: #F5EBDD;
+            --golden-accent: #C99A45;
+            --golden-hover: #b38636;
+            --charcoal: #252525;
+            --charcoal-light: #555555;
+            --white: #FFFFFF;
+            --soft-beige: #E9E3D9;
+            --border-color: rgba(92, 56, 37, 0.15);
+            --danger: #B91C1C;
+            --success: #15803D;
+
+            --font-heading: 'Playfair Display', Georgia, serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 2px 8px rgba(92, 56, 37, 0.06);
+            --shadow-md: 0 8px 24px rgba(92, 56, 37, 0.10);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --container-max: 1280px;
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE TYPOGRAPHY
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--charcoal);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--deep-brown);
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            outline: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 48px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--charcoal-light);
+            font-size: 1.05rem;
+        }
+
+        /* ==========================================================================
+           3. REUSABLE BUTTONS & BADGES
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--deep-brown);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--deep-brown-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--deep-brown);
+            color: var(--deep-brown);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--deep-brown);
+            color: var(--white);
+        }
+
+        .btn-gold {
+            background-color: var(--golden-accent);
+            color: var(--white);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--golden-hover);
+        }
+
+        .btn-sm {
+            padding: 10px 18px;
+            font-size: 0.875rem;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .placeholder-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: var(--soft-beige);
+            color: var(--deep-brown);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           4. ANNOUNCEMENT BAR
+           ========================================================================== */
+        .announcement-bar {
+            background-color: var(--deep-brown);
+            color: var(--white);
+            font-size: 0.82rem;
+            padding: 8px 16px;
+            position: relative;
+            z-index: 1001;
+            transition: var(--transition);
+        }
+
+        .announcement-inner {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-right: 28px;
+        }
+
+        .announcement-text {
+            text-align: center;
+            letter-spacing: 0.03em;
+            font-weight: 400;
+        }
+
+        .announcement-close {
+            position: absolute;
+            right: 0;
+            background: none;
+            border: none;
+            color: var(--white);
+            cursor: pointer;
+            opacity: 0.8;
+            font-size: 1.1rem;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .announcement-close:hover {
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           5. HEADER & NAVIGATION
+           ========================================================================== */
+        .site-header {
+            background-color: var(--warm-cream);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .site-header.scrolled {
+            background-color: rgba(245, 235, 221, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo img {
+            height: 44px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-logo-text {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+            letter-spacing: 0.04em;
+        }
+
+        .main-nav ul {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .main-nav a {
+            color: var(--deep-brown);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 6px 0;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--golden-accent);
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--deep-brown);
+            cursor: pointer;
+            position: relative;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background-color: rgba(92, 56, 37, 0.08);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: 0;
+            right: -2px;
+            background-color: var(--golden-accent);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 600;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 99px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+        }
+
+        /* Search Dropdown Bar */
+        .search-overlay-bar {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 0;
+            display: none;
+            animation: slideDown 0.25s ease;
+        }
+
+        .search-overlay-bar.active {
+            display: block;
+        }
+
+        .search-bar-form {
+            display: flex;
+            gap: 12px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .search-bar-form input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1.5px solid var(--soft-beige);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+        }
+
+        .search-bar-form input:focus {
+            border-color: var(--deep-brown);
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 290px;
+            height: 100vh;
+            background-color: var(--warm-cream);
+            z-index: 2000;
+            padding: 24px;
+            transition: left 0.35s ease;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-drawer.open {
+            left: 0;
+        }
+
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(37, 37, 37, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .drawer-backdrop.open {
+            display: block;
+        }
+
+        .mobile-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .mobile-nav-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .mobile-nav-list a {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--deep-brown);
+            display: block;
+            padding: 6px 0;
+        }
+
+        /* ==========================================================================
+           6. HERO SECTION (WITH SMOOTH IMAGE CAROUSEL)
+           ========================================================================== */
+        .hero-section {
+            background-color: var(--warm-cream);
+            padding: 64px 0 80px;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            color: var(--golden-accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 4.8vw, 3.85rem);
+            color: var(--deep-brown);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            margin-bottom: 32px;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background-color: var(--soft-beige);
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 1.1s ease-in-out, transform 1.4s ease-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 5;
+            background: rgba(37, 37, 37, 0.25);
+            padding: 6px 12px;
+            border-radius: 99px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .hero-dot.active {
+            background: var(--white);
+            width: 22px;
+            border-radius: 99px;
+        }
+
+        /* ==========================================================================
+           7. TRUST HIGHLIGHTS SECTION
+           ========================================================================== */
+        .trust-section {
+            background-color: var(--white);
+            padding: 56px 0;
+            border-bottom: 1px solid var(--soft-beige);
+        }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+
+        .trust-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 24px 16px;
+            border-radius: var(--radius-md);
+            background-color: var(--white);
+        }
+
+        .trust-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background-color: var(--warm-cream);
+            color: var(--deep-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .trust-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--deep-brown);
+        }
+
+        .trust-card p {
+            font-size: 0.9rem;
+            color: var(--charcoal-light);
+        }
+
+        /* ==========================================================================
+           8. FEATURED PRODUCTS & REUSABLE PRODUCT CARDS
+           ========================================================================== */
+        .featured-products-section {
+            background-color: var(--warm-cream);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(92, 56, 37, 0.06);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-img-wrap {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background-color: var(--soft-beige);
+            overflow: hidden;
+        }
+
+        .product-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .product-weight-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--deep-brown);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 99px;
+        }
+
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--golden-accent);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            color: var(--deep-brown);
+            margin-bottom: 8px;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: var(--charcoal-light);
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--soft-beige);
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+        }
+
+        .product-card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .view-details-link {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--deep-brown);
+            padding: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .view-details-link:hover {
+            color: var(--golden-accent);
+            text-decoration: underline;
+        }
+
+        /* ==========================================================================
+           9. WHY CHOOSE COWHEAD SECTION
+           ========================================================================== */
+        .why-choose-section {
+            background-color: var(--white);
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .split-image {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 4 / 3;
+            background-color: var(--soft-beige);
+        }
+
+        .split-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .why-list {
+            display: grid;
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .why-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .why-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: var(--radius-sm);
+            background-color: var(--warm-cream);
+            color: var(--golden-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .why-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .why-item p {
+            font-size: 0.92rem;
+            color: var(--charcoal-light);
+        }
+
+        /* ==========================================================================
+           10. BRAND STORY SECTION
+           ========================================================================== */
+        .brand-story-section {
+            background-color: var(--soft-beige);
+        }
+
+        .story-content h2 {
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            margin-bottom: 18px;
+        }
+
+        .story-content p {
+            margin-bottom: 18px;
+            color: var(--charcoal);
+            font-size: 1.02rem;
+        }
+
+        .story-notice {
+            background-color: var(--warm-cream);
+            border-left: 3px solid var(--golden-accent);
+            padding: 14px 18px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            font-size: 0.9rem;
+            color: var(--deep-brown);
+            margin-bottom: 28px;
+        }
+
+        /* ==========================================================================
+           11. SINGLE FEATURED PRODUCT SHOWCASE
+           ========================================================================== */
+        .showcase-section {
+            background-color: var(--warm-cream);
+        }
+
+        .showcase-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .showcase-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .showcase-main-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background-color: var(--soft-beige);
+        }
+
+        .showcase-main-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .showcase-thumbs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .showcase-thumb {
+            width: 72px;
+            height: 72px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .showcase-thumb.active,
+        .showcase-thumb:hover {
+            border-color: var(--golden-accent);
+            opacity: 1;
+        }
+
+        .showcase-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .showcase-details h2 {
+            font-size: 2.1rem;
+            margin: 8px 0 12px;
+        }
+
+        .showcase-meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .showcase-price {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+        }
+
+        .qty-control {
+            display: inline-flex;
+            align-items: center;
+            border: 1.5px solid var(--soft-beige);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 38px;
+            height: 40px;
+            background-color: var(--warm-cream);
+            border: none;
+            color: var(--deep-brown);
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--soft-beige);
+        }
+
+        .qty-value {
+            width: 46px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        .showcase-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        /* ==========================================================================
+           12. CUSTOMER REVIEWS SECTION (HONEST PLACEHOLDER STATE)
+           ========================================================================== */
+        .reviews-section {
+            background-color: var(--soft-beige);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            background-color: var(--white);
+            padding: 28px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-stars {
+            color: var(--golden-accent);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .review-quote {
+            font-style: italic;
+            color: var(--charcoal-light);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid var(--soft-beige);
+            padding-top: 14px;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--warm-cream);
+            color: var(--deep-brown);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ==========================================================================
+           13. LIFESTYLE GALLERY & LIGHTBOX
+           ========================================================================== */
+        .gallery-section {
+            background-color: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 240px;
+            gap: 18px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            cursor: pointer;
+            background-color: var(--soft-beige);
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(92, 56, 37, 0.75), transparent 60%);
+            display: flex;
+            align-items: flex-end;
+            padding: 18px;
+            color: var(--white);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+
+        /* ==========================================================================
+           14. FAQ ACCORDION SECTION
+           ========================================================================== */
+        .faq-section {
+            background-color: var(--warm-cream);
+        }
+
+        .faq-container {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            border: 1px solid var(--soft-beige);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            font-family: var(--font-heading);
+            font-size: 1.12rem;
+            font-weight: 600;
+            color: var(--deep-brown);
+        }
+
+        .faq-icon {
+            font-size: 1.35rem;
+            color: var(--golden-accent);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            color: var(--charcoal-light);
+            font-size: 0.96rem;
+            border-top: 1px solid var(--warm-cream);
+            padding-top: 14px;
+        }
+
+        /* ==========================================================================
+           15. NEWSLETTER SECTION
+           ========================================================================== */
+        .newsletter-section {
+            background-color: var(--deep-brown);
+            color: var(--white);
+            padding: 72px 0;
+            text-align: center;
+        }
+
+        .newsletter-box {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-box h2 {
+            color: var(--white);
+            font-size: clamp(1.85rem, 3vw, 2.4rem);
+            margin-bottom: 12px;
+        }
+
+        .newsletter-box p {
+            color: var(--warm-cream);
+            margin-bottom: 28px;
+            opacity: 0.92;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            border: none;
+            background-color: var(--white);
+            color: var(--charcoal);
+            font-size: 0.95rem;
+        }
+
+        .newsletter-feedback {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            min-height: 22px;
+        }
+
+        /* ==========================================================================
+           16. MULTI-PAGE VIEWS (SHOP, CART, CHECKOUT, ABOUT, CONTACT)
+           ========================================================================== */
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .page-banner {
+            background-color: var(--warm-cream);
+            padding: 56px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-banner h1 {
+            font-size: clamp(2.2rem, 4vw, 3rem);
+            margin-bottom: 10px;
+        }
+
+        /* Shop Toolbar */
+        .shop-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .shop-search {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .shop-search input,
+        .shop-select {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--soft-beige);
+            border-radius: var(--radius-sm);
+            background-color: var(--white);
+            color: var(--charcoal);
+        }
+
+        .shop-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Cart & Checkout Layout */
+        .two-col-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .card-panel {
+            background-color: var(--white);
+            border-radius: var(--radius-md);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--soft-beige);
+        }
+
+        .cart-item-row {
+            display: grid;
+            grid-template-columns: 84px 1fr auto auto;
+            gap: 18px;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--soft-beige);
+        }
+
+        .cart-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-img {
+            width: 84px;
+            height: 84px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+            background-color: var(--soft-beige);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--soft-beige);
+            font-size: 0.95rem;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--deep-brown);
+        }
+
+        /* Form Styles */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--deep-brown);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            border: 1.5px solid var(--soft-beige);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--deep-brown);
+        }
+
+        .error-msg {
+            color: var(--danger);
+            font-size: 0.8rem;
+            min-height: 16px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1.5px solid var(--soft-beige);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================================================
+           17. FOOTER
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--deep-brown);
+            color: var(--white);
+            padding: 68px 0 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .footer-logo-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .footer-logo-wrap img {
+            height: 42px;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-brand-title {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-tagline {
+            color: var(--golden-accent);
+            font-family: var(--font-heading);
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        .footer-col h4 {
+            color: var(--golden-accent);
+            font-size: 1.05rem;
+            margin-bottom: 18px;
+            font-family: var(--font-heading);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--golden-accent);
+            padding-left: 4px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .social-pill {
+            padding: 6px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 99px;
+            font-size: 0.8rem;
+            color: var(--white);
+        }
+
+        .social-pill:hover {
+            background-color: var(--golden-accent);
+            border-color: var(--golden-accent);
+        }
+
+        .footer-bottom {
+            padding-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* ==========================================================================
+           18. MODALS & TOAST NOTIFICATIONS
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(37, 37, 37, 0.65);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            max-width: 760px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 32px;
+            position: relative;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background-color: var(--warm-cream);
+            color: var(--deep-brown);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 4000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: var(--deep-brown);
+            color: var(--white);
+            padding: 14px 20px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--golden-accent);
+            font-size: 0.9rem;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================================================
+           19. RESPONSIVE BREAKPOINTS (1440px, 1024px, 768px, 430px, 375px)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .trust-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .showcase-card {
+                padding: 28px;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .main-nav {
+                display: none;
+            }
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            .hero-grid,
+            .split-grid,
+            .showcase-card,
+            .two-col-layout {
+                grid-template-columns: 1fr;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-auto-rows: 200px;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .section-padding {
+                padding: 56px 0;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .trust-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 28px;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full {
+                grid-column: span 1;
+            }
+            .cart-item-row {
+                grid-template-columns: 68px 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+            .hero-cta-group .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================================================
+         1. ANNOUNCEMENT BAR
+         ======================================================================== -->
+    <div class="announcement-bar" id="announcementBar" role="region" aria-label="Announcement">
+        <div class="announcement-inner">
+            <p class="announcement-text" id="announcementText">Welcome to COWHEAD – Pure Goodness. Timeless Taste.</p>
+            <button class="announcement-close" id="closeAnnouncement" aria-label="Close announcement">&times;</button>
+        </div>
+    </div>
+
+    <!-- ========================================================================
+         2. HEADER & NAVIGATION
+         ======================================================================== -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <!-- Mobile Hamburger -->
+            <button class="icon-btn mobile-menu-toggle" id="openMobileMenu" aria-label="Open navigation menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#home" class="brand-logo" data-route="home">
+                <img id="headerLogoImg" src="" alt="COWHEAD Logo" onerror="this.style.display='none'">
+                <span class="brand-logo-text" id="headerBrandName">COWHEAD</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="#home" data-route="home" class="nav-link active">Home</a></li>
+                    <li><a href="#shop" data-route="shop" class="nav-link">Shop</a></li>
+                    <li><a href="#our-story" data-route="our-story" class="nav-link">Our Story</a></li>
+                    <li><a href="#about" data-route="about" class="nav-link">About Us</a></li>
+                    <li><a href="#contact" data-route="contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <!-- Right Icons: Search, Account, Cart -->
+            <div class="header-actions">
+                <button class="icon-btn" id="toggleSearchBtn" aria-label="Search products">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="accountBtn" aria-label="Customer account">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <a href="#cart" class="icon-btn" data-route="cart" aria-label="Shopping cart">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-badge" id="headerCartCount">0</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div class="search-overlay-bar" id="searchOverlayBar">
+            <div class="container">
+                <form class="search-bar-form" id="globalSearchForm">
+                    <input type="search" id="globalSearchInput" placeholder="Search for Cow Ghee, Buffalo Ghee, Butter..." aria-label="Search products">
+                    <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+        <div class="mobile-drawer-header">
+            <span class="brand-logo-text">COWHEAD</span>
+            <button class="icon-btn" id="closeMobileMenu" aria-label="Close menu">&times;</button>
+        </div>
+        <ul class="mobile-nav-list">
+            <li><a href="#home" data-route="home" class="mobile-nav-link">Home</a></li>
+            <li><a href="#shop" data-route="shop" class="mobile-nav-link">Shop All Products</a></li>
+            <li><a href="#our-story" data-route="our-story" class="mobile-nav-link">Our Story</a></li>
+            <li><a href="#about" data-route="about" class="mobile-nav-link">About Us</a></li>
+            <li><a href="#contact" data-route="contact" class="mobile-nav-link">Contact</a></li>
+            <li><a href="#cart" data-route="cart" class="mobile-nav-link">Shopping Cart</a></li>
+        </ul>
+    </aside>
+
+    <!-- ========================================================================
+         MAIN APPLICATION CONTAINER (MULTI-PAGE ROUTER VIEWS)
+         ======================================================================== -->
+    <main id="appMain">
+
+        <!-- ====================================================================
+             VIEW 1: HOME PAGE
+             ==================================================================== -->
+        <div id="view-home" class="page-view active">
+            
+            <!-- 3. HERO SECTION -->
+            <section class="hero-section">
+                <div class="container hero-grid">
+                    <div class="hero-content">
+                        <span class="hero-eyebrow" id="heroEyebrow">Pure Goodness. Timeless Taste.</span>
+                        <h1>Pure Goodness in Every Spoon.</h1>
+                        <p>Discover the rich taste of traditional ghee and carefully selected dairy products, crafted to bring timeless goodness to your table.</p>
+                        <div class="hero-cta-group">
+                            <a href="#shop" data-route="shop" class="btn btn-primary">Shop Now</a>
+                            <a href="#about" data-route="about" class="btn btn-outline">Discover Our Story</a>
+                        </div>
+                    </div>
+                    <div class="hero-media" id="heroSlider" aria-label="Featured COWHEAD imagery">
+                        <!-- Slides injected via JS from COWHEAD_CONFIG.heroImages -->
+                        <div class="hero-dots" id="heroDots"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TRUST HIGHLIGHTS SECTION -->
+            <section class="trust-section" aria-label="Brand Highlights">
+                <div class="container">
+                    <div class="trust-grid">
+                        <div class="trust-card">
+                            <div class="trust-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                </svg>
+                            </div>
+                            <h3>Carefully Selected Products</h3>
+                            <p>Curated range of ghee and dairy essentials prepared for everyday households.</p>
+                        </div>
+                        <div class="trust-card">
+                            <div class="trust-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                </svg>
+                            </div>
+                            <h3>Quality-Focused Packaging</h3>
+                            <p>Thoughtfully sealed containers designed to preserve freshness and aroma.</p>
+                        </div>
+                        <div class="trust-card">
+                            <div class="trust-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <h3>Customer Support</h3>
+                            <p>Dedicated assistance for product inquiries and order guidance across Bangladesh.</p>
+                        </div>
+                        <div class="trust-card">
+                            <div class="trust-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="21" r="1"></circle>
+                                    <circle cx="20" cy="21" r="1"></circle>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                                </svg>
+                            </div>
+                            <h3>Convenient Ordering</h3>
+                            <p>Simple, clean online browsing and straightforward checkout experience.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. FEATURED PRODUCTS SECTION -->
+            <section class="featured-products-section section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Our Finest Selection</h2>
+                        <p>Explore our carefully selected range of ghee and dairy products.</p>
+                        <div style="margin-top: 10px;">
+                            <span class="placeholder-tag">Sample Pricing & Product Data Placeholder</span>
+                        </div>
+                    </div>
+                    <div class="products-grid" id="featuredProductsGrid">
+                        <!-- Rendered dynamically via JavaScript -->
+                    </div>
+                    <div style="text-align: center; margin-top: 40px;">
+                        <a href="#shop" data-route="shop" class="btn btn-outline">Explore All Products</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. WHY CHOOSE COWHEAD SECTION -->
+            <section class="why-choose-section section-padding">
+                <div class="container split-grid">
+                    <div class="split-image">
+                        <img id="whyChooseImg" src="" alt="COWHEAD dairy products presentation" onerror="this.src='https://placehold.co/800x600/E9E3D9/5C3825?text=COWHEAD+Dairy'">
+                    </div>
+                    <div>
+                        <h2 style="font-size: clamp(2rem, 3.5vw, 2.6rem); margin-bottom: 12px;">Why Choose COWHEAD?</h2>
+                        <p style="color: var(--charcoal-light); font-size: 1.05rem;">Thoughtfully presented dairy products for everyday moments.</p>
+                        
+                        <div class="why-list">
+                            <div class="why-item">
+                                <div class="why-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                </div>
+                                <div>
+                                    <h4>Product Selection</h4>
+                                    <p>Focused assortment tailored for traditional cooking, baking, and daily dining.</p>
+                                </div>
+                            </div>
+                            <div class="why-item">
+                                <div class="why-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>
+                                </div>
+                                <div>
+                                    <h4>Attention to Packaging</h4>
+                                    <p>Clean, protective jars and packs designed for convenient kitchen storage.</p>
+                                </div>
+                            </div>
+                            <div class="why-item">
+                                <div class="why-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                                </div>
+                                <div>
+                                    <h4>Customer Experience</h4>
+                                    <p>Transparent product information and responsive support whenever you need help.</p>
+                                </div>
+                            </div>
+                            <div class="why-item">
+                                <div class="why-icon">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                </div>
+                                <div>
+                                    <h4>Easy Shopping Experience</h4>
+                                    <p>Seamless browsing across mobile, tablet, and desktop devices.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. BRAND STORY SECTION -->
+            <section class="brand-story-section section-padding">
+                <div class="container split-grid">
+                    <div class="split-image">
+                        <img id="brandStoryImg" src="" alt="COWHEAD traditional ghee and heritage" onerror="this.src='https://placehold.co/800x600/F5EBDD/5C3825?text=Rooted+in+Tradition'">
+                    </div>
+                    <div class="story-content">
+                        <span class="hero-eyebrow">Our Philosophy</span>
+                        <h2>Rooted in Tradition, Made for Today.</h2>
+                        <p>At COWHEAD, we celebrate the timeless appeal of traditional ghee and dairy products through a modern and thoughtful brand experience.</p>
+                        <div class="story-notice">
+                            <strong>Brand Story Placeholder:</strong> Official founding year, sourcing origin, and production story details will be updated here once verified by COWHEAD management.
+                        </div>
+                        <a href="#our-story" data-route="our-story" class="btn btn-primary">Discover Our Story</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. FEATURED PRODUCT SHOWCASE SECTION -->
+            <section class="showcase-section section-padding">
+                <div class="container">
+                    <div class="showcase-card" id="singleShowcaseContainer">
+                        <!-- Rendered via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. CUSTOMER REVIEWS SECTION -->
+            <section class="reviews-section section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>What Our Customers Say</h2>
+                        <p>Discover the experiences shared by our customers.</p>
+                        <div style="margin-top: 10px;">
+                            <span class="placeholder-tag">Verified Customer Reviews Pending Launch</span>
+                        </div>
+                    </div>
+                    <div class="reviews-grid">
+                        <div class="review-card">
+                            <div>
+                                <div class="review-stars" aria-label="Rating placeholder">★★★★★</div>
+                                <p class="review-quote">"[Placeholder] Customer review text will appear here once verified feedback is collected from COWHEAD buyers."</p>
+                            </div>
+                            <div class="review-author">
+                                <div class="review-avatar">C1</div>
+                                <div>
+                                    <strong style="color: var(--deep-brown); display: block; font-size: 0.92rem;">Verified Customer Placeholder</strong>
+                                    <span style="font-size: 0.8rem; color: var(--charcoal-light);">Dhaka, Bangladesh</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div>
+                                <div class="review-stars" aria-label="Rating placeholder">★★★★★</div>
+                                <p class="review-quote">"[Placeholder] Authentic customer testimonials and product ratings will be displayed in this space."</p>
+                            </div>
+                            <div class="review-author">
+                                <div class="review-avatar">C2</div>
+                                <div>
+                                    <strong style="color: var(--deep-brown); display: block; font-size: 0.92rem;">Verified Customer Placeholder</strong>
+                                    <span style="font-size: 0.8rem; color: var(--charcoal-light);">Chattogram, Bangladesh</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-card">
+                            <div>
+                                <div class="review-stars" aria-label="Rating placeholder">★★★★★</div>
+                                <p class="review-quote">"[Placeholder] Real buyer experiences regarding aroma, packaging, and taste will be showcased here."</p>
+                            </div>
+                            <div class="review-author">
+                                <div class="review-avatar">C3</div>
+                                <div>
+                                    <strong style="color: var(--deep-brown); display: block; font-size: 0.92rem;">Verified Customer Placeholder</strong>
+                                    <span style="font-size: 0.8rem; color: var(--charcoal-light);">Sylhet, Bangladesh</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. LIFESTYLE GALLERY SECTION -->
+            <section class="gallery-section section-padding">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>A Taste of Everyday Goodness</h2>
+                        <p>Moments of warmth, tradition, and culinary richness with COWHEAD.</p>
+                    </div>
+                    <div class="gallery-grid" id="lifestyleGalleryGrid">
+                        <!-- Rendered via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 11. FAQ SECTION -->
+            <section class="faq-section section-padding" id="faqSection">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Frequently Asked Questions</h2>
+                        <p>Helpful answers to common questions about COWHEAD products and ordering.</p>
+                    </div>
+                    <div class="faq-container" id="faqAccordion">
+                        <!-- Rendered via JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 12. NEWSLETTER SECTION -->
+            <section class="newsletter-section">
+                <div class="container newsletter-box">
+                    <h2>Stay Connected with COWHEAD</h2>
+                    <p>Subscribe to receive updates about our products, news and special announcements.</p>
+                    <form class="newsletter-form" id="newsletterForm" novalidate>
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address" required>
+                        <button type="submit" class="btn btn-gold">Subscribe</button>
+                    </form>
+                    <div class="newsletter-feedback" id="newsletterFeedback" role="status"></div>
+                </div>
+            </section>
+
+        </div><!-- End Home View -->
+
+        <!-- ====================================================================
+             VIEW 2: SHOP ALL PRODUCTS PAGE
+             ==================================================================== -->
+        <div id="view-shop" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Explore Our Products</h1>
+                    <p style="color: var(--charcoal-light);">Discover our selection of ghee and dairy products.</p>
+                </div>
+            </div>
+            <section class="section-padding" style="background-color: var(--warm-cream);">
+                <div class="container">
+                    <!-- Filter & Search Toolbar -->
+                    <div class="shop-toolbar">
+                        <div class="shop-search">
+                            <input type="search" id="shopSearchInput" placeholder="Search products by name..." aria-label="Search products">
+                        </div>
+                        <div class="shop-filters">
+                            <select id="shopCategoryFilter" class="shop-select" aria-label="Filter by category">
+                                <option value="all">All Categories</option>
+                                <option value="Cow Ghee">Cow Ghee</option>
+                                <option value="Buffalo Ghee">Buffalo Ghee</option>
+                                <option value="Butter">Butter</option>
+                                <option value="Other Dairy Products">Other Dairy Products</option>
+                            </select>
+                            <select id="shopSortSelect" class="shop-select" aria-label="Sort products">
+                                <option value="default">Sort By: Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="shopProductsGrid">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ====================================================================
+             VIEW 3: SHOPPING CART PAGE
+             ==================================================================== -->
+        <div id="view-cart" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Your Shopping Cart</h1>
+                    <p style="color: var(--charcoal-light);">Review your selected COWHEAD products before checkout.</p>
+                </div>
+            </div>
+            <section class="section-padding" style="background-color: var(--warm-cream);">
+                <div class="container" id="cartPageContent">
+                    <!-- Rendered dynamically -->
+                </div>
+            </section>
+        </div>
+
+        <!-- ====================================================================
+             VIEW 4: CHECKOUT PAGE
+             ==================================================================== -->
+        <div id="view-checkout" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Complete Your Order</h1>
+                    <p style="color: var(--charcoal-light);">Front-End Checkout Prototype – Enter your delivery details below.</p>
+                </div>
+            </div>
+            <section class="section-padding" style="background-color: var(--warm-cream);">
+                <div class="container two-col-layout">
+                    <!-- Customer Information Form -->
+                    <div class="card-panel">
+                        <h3 style="margin-bottom: 20px; font-size: 1.4rem;">Customer & Delivery Information</h3>
+                        <form id="checkoutForm" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group full">
+                                    <label for="custName">Full Name *</label>
+                                    <input type="text" id="custName" required placeholder="e.g., Tanvir Ahmed">
+                                    <span class="error-msg" id="err-custName"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custPhone">Mobile Number (Bangladesh) *</label>
+                                    <input type="tel" id="custPhone" required placeholder="e.g., 017XXXXXXXX">
+                                    <span class="error-msg" id="err-custPhone"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custEmail">Email Address *</label>
+                                    <input type="email" id="custEmail" required placeholder="e.g., name@example.com">
+                                    <span class="error-msg" id="err-custEmail"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custDistrict">District *</label>
+                                    <select id="custDistrict" required>
+                                        <option value="">Select District</option>
+                                        <option value="Dhaka">Dhaka</option>
+                                        <option value="Chattogram">Chattogram</option>
+                                        <option value="Sylhet">Sylhet</option>
+                                        <option value="Rajshahi">Rajshahi</option>
+                                        <option value="Khulna">Khulna</option>
+                                        <option value="Barishal">Barishal</option>
+                                        <option value="Rangpur">Rangpur</option>
+                                        <option value="Mymensingh">Mymensingh</option>
+                                    </select>
+                                    <span class="error-msg" id="err-custDistrict"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custArea">Area / Thana *</label>
+                                    <input type="text" id="custArea" required placeholder="e.g., Dhanmondi / Uttara">
+                                    <span class="error-msg" id="err-custArea"></span>
+                                </div>
+                                <div class="form-group full">
+                                    <label for="custAddress">Full Delivery Address *</label>
+                                    <textarea id="custAddress" rows="3" required placeholder="House, Road, Block, Landmark..."></textarea>
+                                    <span class="error-msg" id="err-custAddress"></span>
+                                </div>
+                            </div>
+
+                            <h4 style="margin: 24px 0 12px;">Payment Method</h4>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="cod" checked>
+                                <div>
+                                    <strong>Cash on Delivery (COD)</strong>
+                                    <p style="font-size: 0.85rem; color: var(--charcoal-light);">Pay with cash upon receiving your order.</p>
+                                </div>
+                            </label>
+                            <label class="payment-option" style="opacity: 0.7;">
+                                <input type="radio" name="paymentMethod" value="online" disabled>
+                                <div>
+                                    <strong>Online Payment <span class="placeholder-tag">Future Integration</span></strong>
+                                    <p style="font-size: 0.85rem; color: var(--charcoal-light);">bKash / Nagad / Card Gateway will be enabled after backend integration.</p>
+                                </div>
+                            </label>
+
+                            <button type="submit" class="btn btn-primary btn-full" style="margin-top: 20px;">Place Order Prototype</button>
+                        </form>
+                        <div id="checkoutFeedback" style="margin-top: 20px;"></div>
+                    </div>
+
+                    <!-- Checkout Order Summary -->
+                    <div class="card-panel">
+                        <h3 style="margin-bottom: 16px; font-size: 1.35rem;">Order Summary</h3>
+                        <div id="checkoutSummaryItems"></div>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong id="checkoutSubtotal">৳ 0</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Charge <span class="placeholder-tag">TBD</span></span>
+                            <span id="checkoutDeliveryText">Calculated at confirmation</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Estimated Total</span>
+                            <span id="checkoutTotal">৳ 0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ====================================================================
+             VIEW 5: OUR STORY & ABOUT US PAGE
+             ==================================================================== -->
+        <div id="view-our-story" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Our Story</h1>
+                    <p style="color: var(--charcoal-light);">Pure Goodness. Timeless Taste.</p>
+                </div>
+            </div>
+            <section class="section-padding">
+                <div class="container split-grid">
+                    <div class="split-image">
+                        <img id="storyPageImg" src="" alt="COWHEAD Story">
+                    </div>
+                    <div>
+                        <h2 style="font-size: 2.2rem; margin-bottom: 16px;">Rooted in Tradition, Made for Today.</h2>
+                        <p style="margin-bottom: 16px;">At COWHEAD, we celebrate the timeless appeal of traditional ghee and dairy products through a modern and thoughtful brand experience.</p>
+                        <p style="margin-bottom: 16px;">Our focus is on presenting classic dairy staples with clean aesthetics, clear product details, and reliable packaging suited for modern households across Bangladesh.</p>
+                        <div class="story-notice">
+                            <strong>Information Notice:</strong> Detailed company history, founder profiles, and certified sourcing credentials are intentionally kept as placeholders until provided by the business owners.
+                        </div>
+                        <a href="#shop" data-route="shop" class="btn btn-primary">Browse Our Products</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="view-about" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>About COWHEAD</h1>
+                    <p style="color: var(--charcoal-light);">Modern Minimal Ghee & Dairy Brand in Bangladesh</p>
+                </div>
+            </div>
+            <section class="section-padding">
+                <div class="container" style="max-width: 820px;">
+                    <div class="card-panel">
+                        <h2 style="margin-bottom: 16px;">Who We Are</h2>
+                        <p style="margin-bottom: 16px;">COWHEAD is a dedicated ghee and dairy products brand committed to bringing pure goodness and timeless taste to everyday dining tables.</p>
+                        <p style="margin-bottom: 16px;">Whether preparing festive meals or simple daily breakfasts, our curated dairy offerings are designed to complement traditional Bangladeshi culinary heritage.</p>
+                        <div class="story-notice">
+                            <strong>Business Credentials Placeholder:</strong> Trade license, BSTI certification, or laboratory testing badges will be published here upon official verification.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ====================================================================
+             VIEW 6: CONTACT PAGE
+             ==================================================================== -->
+        <div id="view-contact" class="page-view">
+            <div class="page-banner">
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    <p style="color: var(--charcoal-light);">We would love to hear from you.</p>
+                </div>
+            </div>
+            <section class="section-padding" style="background-color: var(--warm-cream);">
+                <div class="container two-col-layout">
+                    <div class="card-panel">
+                        <h3 style="margin-bottom: 18px;">Send Us a Message</h3>
+                        <form id="contactForm" novalidate>
+                            <div class="form-group" style="margin-bottom: 14px;">
+                                <label for="contactName">Your Name *</label>
+                                <input type="text" id="contactName" required placeholder="Enter your name">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 14px;">
+                                <label for="contactEmail">Email Address *</label>
+                                <input type="email" id="contactEmail" required placeholder="Enter your email">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 18px;">
+                                <label for="contactMessage">Message *</label>
+                                <textarea id="contactMessage" rows="4" required placeholder="How can we help you?"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                        </form>
+                        <div id="contactFeedback" style="margin-top: 14px;"></div>
+                    </div>
+                    <div class="card-panel">
+                        <h3 style="margin-bottom: 18px;">Customer Support Details</h3>
+                        <p style="margin-bottom: 14px;"><strong>Brand:</strong> COWHEAD</p>
+                        <p style="margin-bottom: 14px;"><strong>Market:</strong> Bangladesh</p>
+                        <p style="margin-bottom: 14px;"><strong>Email:</strong> <span id="contactEmailDisplay">info@cowhead-placeholder.com</span></p>
+                        <p style="margin-bottom: 14px;"><strong>Phone:</strong> <span id="contactPhoneDisplay">+880 1XXX-XXXXXX (Placeholder)</span></p>
+                        <p style="margin-bottom: 14px;"><strong>Address:</strong> <span id="contactAddressDisplay">Dhaka, Bangladesh (Placeholder)</span></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ========================================================================
+         13. FOOTER SECTION
+         ======================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Col 1: Brand Info -->
+                <div>
+                    <div class="footer-logo-wrap">
+                        <img id="footerLogoImg" src="" alt="COWHEAD Light Logo" onerror="this.style.display='none'">
+                        <span class="footer-brand-title">COWHEAD</span>
+                    </div>
+                    <p class="footer-tagline">Pure Goodness. Timeless Taste.</p>
+                    <p class="footer-desc">A modern minimal dairy brand offering carefully selected traditional ghee and dairy products for households across Bangladesh.</p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-route="home">Home</a></li>
+                        <li><a href="#shop" data-route="shop">Shop</a></li>
+                        <li><a href="#about" data-route="about">About Us</a></li>
+                        <li><a href="#our-story" data-route="our-story">Our Story</a></li>
+                        <li><a href="#contact" data-route="contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Customer Support -->
+                <div class="footer-col">
+                    <h4>Customer Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-route="home" onclick="setTimeout(()=>document.getElementById('faqSection')?.scrollIntoView(),100)">FAQ</a></li>
+                        <li><a href="#checkout" data-route="checkout">Shipping Information</a></li>
+                        <li><a href="#about" data-route="about">Privacy Policy (Placeholder)</a></li>
+                        <li><a href="#about" data-route="about">Terms & Conditions (Placeholder)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact & Social -->
+                <div class="footer-col">
+                    <h4>Contact & Connect</h4>
+                    <ul class="footer-links">
+                        <li id="footerEmail">Email: info@cowhead-placeholder.com</li>
+                        <li id="footerPhone">Phone: +880 1XXX-XXXXXX</li>
+                        <li>Location: Dhaka, Bangladesh</li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="#contact" data-route="contact" class="social-pill" aria-label="Facebook">Facebook</a>
+                        <a href="#contact" data-route="contact" class="social-pill" aria-label="Instagram">Instagram</a>
+                        <a href="#contact" data-route="contact" class="social-pill" aria-label="YouTube">YouTube</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> COWHEAD. All Rights Reserved.</p>
+                <p>Currency: BDT (৳) | Target Market: Bangladesh</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================================
+         MODALS (PRODUCT QUICK VIEW & LIGHTBOX) + TOAST CONTAINER
+         ======================================================================== -->
+    <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+        <div class="modal-box">
+            <button class="modal-close" id="closeProductModal" aria-label="Close modal">&times;</button>
+            <div id="productModalBody"></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Image Preview">
+        <div class="modal-box" style="max-width: 820px; padding: 16px; background: var(--warm-cream);">
+            <button class="modal-close" id="closeLightboxModal" aria-label="Close preview">&times;</button>
+            <img id="lightboxImage" src="" alt="Gallery preview" style="width: 100%; border-radius: var(--radius-md); max-height: 75vh; object-fit: contain;">
+            <p id="lightboxCaption" style="text-align: center; margin-top: 12px; color: var(--deep-brown); font-weight: 500;"></p>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- ========================================================================
+         JAVASCRIPT ARCHITECTURE & CENTRAL CONFIGURATION
+         ======================================================================== -->
+    <script>
+        /**
+         * ======================================================================
+         * CENTRALIZED SITE CONFIGURATION (EASY TO EDIT)
+         * সমস্ত পার্সোনাল ইনফরমেশন, ইমেজ লিংক, প্রোডাক্ট লিস্ট এবং API Endpoint
+         * এখান থেকে সহজেই পরিবর্তন করা যাবে।
+         * ======================================================================
+         */
+        const COWHEAD_CONFIG = {
+            brand: {
+                name: "COWHEAD",
+                tagline: "Pure Goodness. Timeless Taste.",
+                announcement: "Welcome to COWHEAD – Pure Goodness. Timeless Taste.",
+                logoUrl: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhHG26Qs0wbgVgINJ4fMO1acKo0m59D-M9poCt1iGJZN29dCLtYuNmqikfisNmunloR56CiS17_iZ9e2_HLqLA-iQHZkquHDV6e0jW3VNtaC8YFFfZsIaDXDgctH5FtpTJWD1izK9rxczme0uPnG_yTLEv6hJH9zc5j8dVZe8FHfGl8wS6CpEQrUYfH1A-j/s2000/Logo.png",
+                currency: "৳",
+                emailPlaceholder: "support@cowhead-placeholder.com",
+                phonePlaceholder: "+880 1XXX-XXXXXX (Placeholder)",
+                addressPlaceholder: "Dhaka, Bangladesh (Placeholder)"
+            },
+            // ভবিষ্যৎ API ইন্টিগ্রেশনের জন্য প্লেসহোল্ডার কনফিগ
+            integrations: {
+                telegramBotToken: "", // Optional: Add Telegram Bot Token later
+                telegramChatId: "",   // Optional: Add Chat ID later
+                googleScriptUrl: ""   // Optional: Add Google Apps Script Web App URL later
+            },
+            // Hero Section Rotating Images (Provided Links)
+            heroImages: [
+                {
+                    url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrY-84m3_xXSBw-zytlfKzVjywhP3szlOYgtwXR6if1ciRRSCvU6WOrj_-Tj_55hTh9ZglNrnZ7tD5eydVp4rJAMbEnuSx8GHf9qhgx8ruelOicoQVwBq84WF56Rd6hR6tfQI8dRRGAKlUxcgTkjaZeyRE4NHHmViRyGK7HepHzXeO3OXjcLimAWfcFuKy/s320/Header-01.jpg",
+                    alt: "COWHEAD Traditional Ghee Presentation 1"
+                },
+                {
+                    url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4sJ3ExrzERLzYeRsL2RaM4wGjBFuyzqsAQdiZ5QVaignQZDWMBYXwQklFuWkbG55B-6zIAiFM15hEa1Mw7TwXO-cJxYajsdhz_i1_noxyXZp_62Vd4Me1knV-Mfz8hGa06RJuS2VNZjg7RQSAx0p4B7XyzdLJL8f1PfXxifUuTRP8ibU3Wt_HMTnjA0L07/s320/Header-02.jpg",
+                    alt: "COWHEAD Pure Dairy Collection 2"
+                },
+                {
+                    url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0It1p2AhUont1rKePbII8wLY-hTbbaASUWdE_CO2yk47WiFEk5cX4QVfCb1rQtIO2AByT1QOb235HbEob4pA6DTIJL6TtxaWixSfSw0tY1OlQOxDpkYg_Th0_2DAiLUnRkHEh6GnVEMT1HNmP03DLZEM3UQsod0CTbL81ceAOLlxtA3BeCmHtJu6ZrDMO/s320/Header-03.jpg",
+                    alt: "COWHEAD Artisanal Ghee Jar 3"
+                }
+            ],
+            sectionImages: {
+                whyChoose: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4sJ3ExrzERLzYeRsL2RaM4wGjBFuyzqsAQdiZ5QVaignQZDWMBYXwQklFuWkbG55B-6zIAiFM15hEa1Mw7TwXO-cJxYajsdhz_i1_noxyXZp_62Vd4Me1knV-Mfz8hGa06RJuS2VNZjg7RQSAx0p4B7XyzdLJL8f1PfXxifUuTRP8ibU3Wt_HMTnjA0L07/s320/Header-02.jpg",
+                brandStory: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0It1p2AhUont1rKePbII8wLY-hTbbaASUWdE_CO2yk47WiFEk5cX4QVfCb1rQtIO2AByT1QOb235HbEob4pA6DTIJL6TtxaWixSfSw0tY1OlQOxDpkYg_Th0_2DAiLUnRkHEh6GnVEMT1HNmP03DLZEM3UQsod0CTbL81ceAOLlxtA3BeCmHtJu6ZrDMO/s320/Header-03.jpg"
+            },
+            // Sample Product Catalog (Clearly marked as placeholder prices/descriptions until finalized)
+            products: [
+                {
+                    id: "cw-cow-ghee-500",
+                    name: "Premium Cow Ghee 500g",
+                    category: "Cow Ghee",
+                    weight: "500g",
+                    price: 850, // Sample Placeholder Price
+                    isPlaceholderPrice: true,
+                    featured: true,
+                    showcase: true,
+                    shortDesc: "Rich, aromatic traditional cow ghee prepared for everyday culinary goodness. [Sample Description]",
+                    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrY-84m3_xXSBw-zytlfKzVjywhP3szlOYgtwXR6if1ciRRSCvU6WOrj_-Tj_55hTh9ZglNrnZ7tD5eydVp4rJAMbEnuSx8GHf9qhgx8ruelOicoQVwBq84WF56Rd6hR6tfQI8dRRGAKlUxcgTkjaZeyRE4NHHmViRyGK7HepHzXeO3OXjcLimAWfcFuKy/s320/Header-01.jpg",
+                    gallery: [
+                        "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrY-84m3_xXSBw-zytlfKzVjywhP3szlOYgtwXR6if1ciRRSCvU6WOrj_-Tj_55hTh9ZglNrnZ7tD5eydVp4rJAMbEnuSx8GHf9qhgx8ruelOicoQVwBq84WF56Rd6hR6tfQI8dRRGAKlUxcgTkjaZeyRE4NHHmViRyGK7HepHzXeO3OXjcLimAWfcFuKy/s320/Header-01.jpg",
+                        "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4sJ3ExrzERLzYeRsL2RaM4wGjBFuyzqsAQdiZ5QVaignQZDWMBYXwQklFuWkbG55B-6zIAiFM15hEa1Mw7TwXO-cJxYajsdhz_i1_noxyXZp_62Vd4Me1knV-Mfz8hGa06RJuS2VNZjg7RQSAx0p4B7XyzdLJL8f1PfXxifUuTRP8ibU3Wt_HMTnjA0L07/s320/Header-02.jpg",
+                        "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0It1p2AhUont1rKePbII8wLY-hTbbaASUWdE_CO2yk47WiFEk5cX4QVfCb1rQtIO2AByT1QOb235HbEob4pA6DTIJL6TtxaWixSfSw0tY1OlQOxDpkYg_Th0_2DAiLUnRkHEh6GnVEMT1HNmP03DLZEM3UQsod0CTbL81ceAOLlxtA3BeCmHtJu6ZrDMO/s320/Header-03.jpg"
+                    ]
+                },
+                {
+                    id: "cw-cow-ghee-1kg",
+                    name: "Premium Cow Ghee 1kg",
+                    category: "Cow Ghee",
+                    weight: "1kg",
+                    price: 1650, // Sample Placeholder Price
+                    isPlaceholderPrice: true,
+                    featured: true,
+                    showcase: false,
+                    shortDesc: "Family-size jar of golden cow ghee with granular texture and classic aroma. [Sample Description]",
+                    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4sJ3ExrzERLzYeRsL2RaM4wGjBFuyzqsAQdiZ5QVaignQZDWMBYXwQklFuWkbG55B-6zIAiFM15hEa1Mw7TwXO-cJxYajsdhz_i1_noxyXZp_62Vd4Me1knV-Mfz8hGa06RJuS2VNZjg7RQSAx0p4B7XyzdLJL8f1PfXxifUuTRP8ibU3Wt_HMTnjA0L07/s320/Header-02.jpg"
+                },
+                {
+                    id: "cw-buffalo-ghee-500",
+                    name: "Traditional Buffalo Ghee 500g",
+                    category: "Buffalo Ghee",
+                    weight: "500g",
+                    price: 800, // Sample Placeholder Price
+                    isPlaceholderPrice: true,
+                    featured: true,
+                    showcase: false,
+                    shortDesc: "Creamy, full-bodied traditional buffalo ghee ideal for rich festive dishes. [Sample Description]",
+                    image: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0It1p2AhUont1rKePbII8wLY-hTbbaASUWdE_CO2yk47WiFEk5cX4QVfCb1rQtIO2AByT1QOb235HbEob4pA6DTIJL6TtxaWixSfSw0tY1OlQOxDpkYg_Th0_2DAiLUnRkHEh6GnVEMT1HNmP03DLZEM3UQsod0CTbL81ceAOLlxtA3BeCmHtJu6ZrDMO/s320/Header-03.jpg"
+                },
+                {
+                    id: "cw-dairy-butter-250",
+                    name: "Dairy Butter 250g",
+                    category: "Butter",
+                    weight: "250g",
+                    price: 380, // Sample Placeholder Price
+                    isPlaceholderPrice: true,
+                    featured: true,
+                    showcase: false,
+                    shortDesc: "Smooth, creamy table butter crafted for breakfast toast and baking. [Sample Description]",
+                    image: "https://placehold.co/600x600/F5EBDD/5C3825?text=COWHEAD+Dairy+Butter+250g"
+                },
+                {
+                    id: "cw-dairy-special-pack",
+                    name: "Artisanal Dairy Selection Pack",
+                    category: "Other Dairy Products",
+                    weight: "750g",
+                    price: 1150, // Sample Placeholder Price
+                    isPlaceholderPrice: true,
+                    featured: false,
+                    showcase: false,
+                    shortDesc: "Curated assortment of COWHEAD dairy essentials. [Sample Placeholder Item]",
+                    image: "https://placehold.co/600x600/E9E3D9/5C3825?text=COWHEAD+Dairy+Selection"
+                }
+            ],
+            galleryItems: [
+                {
+                    url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgrY-84m3_xXSBw-zytlfKzVjywhP3szlOYgtwXR6if1ciRRSCvU6WOrj_-Tj_55hTh9ZglNrnZ7tD5eydVp4rJAMbEnuSx8GHf9qhgx8ruelOicoQVwBq84WF56Rd6hR6tfQI8dRRGAKlUxcgTkjaZeyRE4NHHmViRyGK7HepHzXeO3OXjcLimAWfcFuKy/s320/Header-01.jpg",
+                    caption: "Ghee Product Photography – Pure Goodness in Every Spoon"
+                },
+                {
+                    url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4sJ3ExrzERLzYeRsL2RaM4wGjBFuyzqsAQdiZ5QVaignQZDWMBYXwQklFuWkbG55B-6zIAiFM15hEa1Mw7TwXO-cJxYajsdhz_i1_noxyXZp_62Vd4Me1knV-Mfz8hGa06RJuS2VNZjg7RQSAx0p4B7XyzdLJL8f1PfXxifUuTRP8ibU3Wt_HMTnjA0L07/s320/Header-02.jpg",
+                    caption: "Traditional Food Presentation"
+                },
+                {
+                    url: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0It1p2AhUont1rKePbII8wLY-hTbbaASUWdE_CO2yk47WiFEk5cX4QVfCb1rQtIO2AByT1QOb235HbEob4pA6DTIJL6TtxaWixSfSw0tY1OlQOxDpkYg_Th0_2DAiLUnRkHEh6GnVEMT1HNmP03DLZEM3UQsod0CTbL81ceAOLlxtA3BeCmHtJu6ZrDMO/s320/Header-03.jpg",
+                    caption: "Dairy Product Photography"
+                },
+                {
+                    url: "https://placehold.co/800x500/F5EBDD/5C3825?text=Breakfast+Table+Photography",
+                    caption: "Breakfast Table Photography – Timeless Taste"
+                }
+            ],
+            faqs: [
+                {
+                    q: "What products does COWHEAD offer?",
+                    a: "COWHEAD focuses on traditional Cow Ghee, Buffalo Ghee, Dairy Butter, and selected dairy products. Complete catalog details will be updated as new items launch."
+                },
+                {
+                    q: "How can I place an order?",
+                    a: "You can browse our products in the Shop section, add your desired items to the Shopping Cart, and proceed to the Checkout page to submit your delivery details."
+                },
+                {
+                    q: "What payment methods are available?",
+                    a: "[Placeholder] Cash on Delivery (COD) is supported in the prototype. Official online payment gateways (bKash, Nagad, Cards) will be added upon backend integration."
+                },
+                {
+                    q: "How should I store the products?",
+                    a: "Store ghee in a cool, dry place away from direct sunlight using a clean, dry spoon. Butter and perishable dairy items should be kept refrigerated."
+                },
+                {
+                    q: "What are the delivery options?",
+                    a: "[Placeholder] Official delivery timelines and shipping charges across Dhaka and outside Dhaka will be confirmed once logistics partners are finalized."
+                },
+                {
+                    q: "How can I contact customer support?",
+                    a: "You can reach out through our Contact page form or via the official phone and email channels listed in the footer."
+                }
+            ]
+        };
+
+        /**
+         * ======================================================================
+         * STATE MANAGEMENT & STORAGE (Safe Wrapper)
+         * ======================================================================
+         */
+        const STORAGE_KEY = "cowhead_cart_v1";
+        let cart = [];
+
+        function loadCart() {
+            try {
+                const saved = window.localStorage.getItem(STORAGE_KEY);
+                cart = saved ? JSON.parse(saved) : [];
+            } catch (e) {
+                cart = [];
+            }
+            updateCartBadge();
+        }
+
+        function saveCart() {
+            try {
+                window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+            } catch (e) {
+                // Fallback if storage is restricted in sandboxed iframe
+            }
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById("headerCartCount");
+            if (badge) badge.textContent = totalItems;
+        }
+
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const toast = document.createElement("div");
+            toast.className = "toast";
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        /**
+         * ======================================================================
+         * CART OPERATIONS
+         * ======================================================================
+         */
+        function addToCart(productId, quantity = 1) {
+            const product = COWHEAD_CONFIG.products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += quantity;
+            } else {
+                cart.push({ id: productId, qty: quantity });
+            }
+            saveCart();
+            showToast(`Added "${product.name}" to your cart.`);
+            if (document.getElementById("view-cart").classList.contains("active")) {
+                renderCartPage();
+            }
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            saveCart();
+            renderCartPage();
+            renderCheckoutSummary();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            saveCart();
+            renderCartPage();
+            renderCheckoutSummary();
+            showToast("Item removed from cart.");
+        }
+
+        function getCartDetails() {
+            let subtotal = 0;
+            const items = cart.map(entry => {
+                const product = COWHEAD_CONFIG.products.find(p => p.id === entry.id);
+                if (!product) return null;
+                const lineTotal = product.price * entry.qty;
+                subtotal += lineTotal;
+                return { ...product, qty: entry.qty, lineTotal };
+            }).filter(Boolean);
+            return { items, subtotal };
+        }
+
+        /**
+         * ======================================================================
+         * REUSABLE PRODUCT CARD COMPONENT
+         * ======================================================================
+         */
+        function createProductCardHTML(product) {
+            return `
+                <article class="product-card">
+                    <div class="product-img-wrap">
+                        <span class="product-weight-badge">${product.weight}</span>
+                        <img src="${product.image}" alt="${product.name}" loading="lazy"
+                             onerror="this.src='https://placehold.co/500x500/F5EBDD/5C3825?text=${encodeURIComponent(product.name)}'">
+                    </div>
+                    <div class="product-body">
+                        <span class="product-category">${product.category}</span>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-desc">${product.shortDesc}</p>
+                        <div class="product-price-row">
+                            <span class="product-price">${COWHEAD_CONFIG.brand.currency} ${product.price.toLocaleString()}</span>
+                            ${product.isPlaceholderPrice ? '<span class="placeholder-tag">Sample Price</span>' : ''}
+                        </div>
+                        <div class="product-card-actions">
+                            <button type="button" class="btn btn-primary btn-sm btn-full" onclick="addToCart('${product.id}', 1)">
+                                Add to Cart
+                            </button>
+                            <button type="button" class="view-details-link" onclick="openProductDetails('${product.id}')">
+                                View Details &rarr;
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        /**
+         * ======================================================================
+         * SECTION RENDERERS
+         * ======================================================================
+         */
+        function initBrandBranding() {
+            const { brand, sectionImages } = COWHEAD_CONFIG;
+            document.getElementById("announcementText").textContent = brand.announcement;
+            document.getElementById("headerLogoImg").src = brand.logoUrl;
+            document.getElementById("footerLogoImg").src = brand.logoUrl;
+            document.getElementById("whyChooseImg").src = sectionImages.whyChoose;
+            document.getElementById("brandStoryImg").src = sectionImages.brandStory;
+            document.getElementById("storyPageImg").src = sectionImages.brandStory;
+            document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+            document.getElementById("footerEmail").textContent = `Email: ${brand.emailPlaceholder}`;
+            document.getElementById("footerPhone").textContent = `Phone: ${brand.phonePlaceholder}`;
+            document.getElementById("contactEmailDisplay").textContent = brand.emailPlaceholder;
+            document.getElementById("contactPhoneDisplay").textContent = brand.phonePlaceholder;
+            document.getElementById("contactAddressDisplay").textContent = brand.addressPlaceholder;
+        }
+
+        function initHeroSlider() {
+            const slider = document.getElementById("heroSlider");
+            const dotsWrap = document.getElementById("heroDots");
+            const images = COWHEAD_CONFIG.heroImages;
+            let currentIndex = 0;
+
+            images.forEach((img, idx) => {
+                const imgEl = document.createElement("img");
+                imgEl.src = img.url;
+                imgEl.alt = img.alt;
+                imgEl.className = `hero-slide ${idx === 0 ? "active" : ""}`;
+                imgEl.onerror = function() {
+                    this.src = `https://placehold.co/800x600/E9E3D9/5C3825?text=COWHEAD+Hero+${idx+1}`;
+                };
+                slider.insertBefore(imgEl, dotsWrap);
+
+                const dot = document.createElement("button");
+                dot.className = `hero-dot ${idx === 0 ? "active" : ""}`;
+                dot.setAttribute("aria-label", `Slide ${idx + 1}`);
+                dot.addEventListener("click", () => goToSlide(idx));
+                dotsWrap.appendChild(dot);
+            });
+
+            function goToSlide(index) {
+                const slides = slider.querySelectorAll(".hero-slide");
+                const dots = dotsWrap.querySelectorAll(".hero-dot");
+                slides[currentIndex].classList.remove("active");
+                dots[currentIndex].classList.remove("active");
+                currentIndex = index;
+                slides[currentIndex].classList.add("active");
+                dots[currentIndex].classList.add("active");
+            }
+
+            setInterval(() => {
+                goToSlide((currentIndex + 1) % images.length);
+            }, 4200);
+        }
+
+        function renderFeaturedProducts() {
+            const grid = document.getElementById("featuredProductsGrid");
+            const featured = COWHEAD_CONFIG.products.filter(p => p.featured);
+            grid.innerHTML = featured.map(createProductCardHTML).join("");
+        }
+
+        function renderSingleShowcase() {
+            const container = document.getElementById("singleShowcaseContainer");
+            const item = COWHEAD_CONFIG.products.find(p => p.showcase) || COWHEAD_CONFIG.products[0];
+            const thumbs = item.gallery || [item.image];
+            let showcaseQty = 1;
+
+            container.innerHTML = `
+                <div class="showcase-gallery">
+                    <div class="showcase-main-img">
+                        <img id="showcaseMainImg" src="${thumbs[0]}" alt="${item.name}">
+                    </div>
+                    <div class="showcase-thumbs">
+                        ${thumbs.map((src, i) => `
+                            <div class="showcase-thumb ${i === 0 ? 'active' : ''}" data-src="${src}">
+                                <img src="${src}" alt="${item.name} view ${i + 1}">
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+                <div class="showcase-details">
+                    <span class="hero-eyebrow">Signature Highlight</span>
+                    <h2>${item.name}</h2>
+                    <div class="showcase-meta">
+                        <span class="showcase-price">${COWHEAD_CONFIG.brand.currency} ${item.price.toLocaleString()}</span>
+                        <span class="product-weight-badge" style="position: static; background: var(--warm-cream);">${item.weight}</span>
+                        <span class="placeholder-tag">Sample Data</span>
+                    </div>
+                    <p style="color: var(--charcoal-light); line-height: 1.7;">${item.shortDesc}</p>
+                    <div class="showcase-actions">
+                        <div class="qty-control">
+                            <button type="button" class="qty-btn" id="showcaseMinus" aria-label="Decrease quantity">-</button>
+                            <span class="qty-value" id="showcaseQtyVal">1</span>
+                            <button type="button" class="qty-btn" id="showcasePlus" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button type="button" class="btn btn-primary" id="showcaseAddBtn">Add to Cart</button>
+                        <button type="button" class="view-details-link" onclick="openProductDetails('${item.id}')">Full Details</button>
+                    </div>
+                </div>
+            `;
+
+            container.querySelectorAll(".showcase-thumb").forEach(thumb => {
+                thumb.addEventListener("click", () => {
+                    container.querySelectorAll(".showcase-thumb").forEach(t => t.classList.remove("active"));
+                    thumb.classList.add("active");
+                    document.getElementById("showcaseMainImg").src = thumb.dataset.src;
+                });
+            });
+
+            document.getElementById("showcaseMinus").addEventListener("click", () => {
+                if (showcaseQty > 1) {
+                    showcaseQty--;
+                    document.getElementById("showcaseQtyVal").textContent = showcaseQty;
+                }
+            });
+            document.getElementById("showcasePlus").addEventListener("click", () => {
+                showcaseQty++;
+                document.getElementById("showcaseQtyVal").textContent = showcaseQty;
+            });
+            document.getElementById("showcaseAddBtn").addEventListener("click", () => {
+                addToCart(item.id, showcaseQty);
+            });
+        }
+
+        function renderLifestyleGallery() {
+            const grid = document.getElementById("lifestyleGalleryGrid");
+            grid.innerHTML = COWHEAD_CONFIG.galleryItems.map(item => `
+                <div class="gallery-item" tabindex="0" role="button" aria-label="Open ${item.caption}" onclick="openLightbox('${item.url}', '${item.caption}')">
+                    <img src="${item.url}" alt="${item.caption}" loading="lazy">
+                    <div class="gallery-caption">
+                        <span>${item.caption}</span>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderFAQ() {
+            const container = document.getElementById("faqAccordion");
+            container.innerHTML = COWHEAD_CONFIG.faqs.map((faq, idx) => `
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-${idx}">
+                        <span>${faq.q}</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-ans-${idx}">
+                        <div class="faq-answer-inner">${faq.a}</div>
+                    </div>
+                </div>
+            `).join("");
+
+            container.querySelectorAll(".faq-question").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const item = btn.parentElement;
+                    const isOpen = item.classList.contains("open");
+
+                    // Close others for clean UX
+                    container.querySelectorAll(".faq-item").forEach(el => {
+                        el.classList.remove("open");
+                        el.querySelector(".faq-question").setAttribute("aria-expanded", "false");
+                        el.querySelector(".faq-answer").style.maxHeight = null;
+                    });
+
+                    if (!isOpen) {
+                        item.classList.add("open");
+                        btn.setAttribute("aria-expanded", "true");
+                        const answer = item.querySelector(".faq-answer");
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+        }
+
+        /**
+         * ======================================================================
+         * SHOP PAGE FILTERING & SORTING
+         * ======================================================================
+         */
+        function renderShopPage() {
+            const searchVal = (document.getElementById("shopSearchInput").value || "").toLowerCase();
+            const catVal = document.getElementById("shopCategoryFilter").value;
+            const sortVal = document.getElementById("shopSortSelect").value;
+
+            let filtered = COWHEAD_CONFIG.products.filter(p => {
+                const matchesSearch = p.name.toLowerCase().includes(searchVal) || p.shortDesc.toLowerCase().includes(searchVal);
+                const matchesCat = catVal === "all" || p.category === catVal;
+                return matchesSearch && matchesCat;
+            });
+
+            if (sortVal === "price-asc") {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === "price-desc") {
+                filtered.sort((a, b) => b.price - a.price);
+            }
+
+            const grid = document.getElementById("shopProductsGrid");
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="card-panel" style="grid-column: 1 / -1; text-align: center;">No products matched your filter criteria.</div>`;
+            } else {
+                grid.innerHTML = filtered.map(createProductCardHTML).join("");
+            }
+        }
+
+        /**
+         * ======================================================================
+         * CART & CHECKOUT RENDERERS
+         * ======================================================================
+         */
+        function renderCartPage() {
+            const container = document.getElementById("cartPageContent");
+            const { items, subtotal } = getCartDetails();
+
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="card-panel" style="text-align: center; padding: 56px 24px; max-width: 560px; margin: 0 auto;">
+                        <h3 style="font-size: 1.6rem; margin-bottom: 10px;">Your cart is currently empty</h3>
+                        <p style="color: var(--charcoal-light); margin-bottom: 24px;">Explore our selection of traditional ghee and dairy products.</p>
+                        <a href="#shop" data-route="shop" class="btn btn-primary">Continue Shopping</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="two-col-layout">
+                    <div class="card-panel">
+                        ${items.map(item => `
+                            <div class="cart-item-row">
+                                <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                                <div>
+                                    <h4 style="font-size: 1.05rem;">${item.name}</h4>
+                                    <span style="font-size: 0.85rem; color: var(--charcoal-light);">${item.weight} &bull; ${COWHEAD_CONFIG.brand.currency} ${item.price}</span>
+                                </div>
+                                <div class="qty-control">
+                                    <button type="button" class="qty-btn" onclick="updateCartQty('${item.id}', -1)" aria-label="Decrease quantity">-</button>
+                                    <span class="qty-value">${item.qty}</span>
+                                    <button type="button" class="qty-btn" onclick="updateCartQty('${item.id}', 1)" aria-label="Increase quantity">+</button>
+                                </div>
+                                <div style="text-align: right;">
+                                    <strong style="display: block; color: var(--deep-brown);">${COWHEAD_CONFIG.brand.currency} ${item.lineTotal.toLocaleString()}</strong>
+                                    <button type="button" onclick="removeFromCart('${item.id}')" style="background:none; border:none; color: var(--danger); font-size: 0.8rem; cursor: pointer; margin-top: 4px;">Remove</button>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+
+                    <div class="card-panel">
+                        <h3 style="margin-bottom: 16px;">Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <strong>${COWHEAD_CONFIG.brand.currency} ${subtotal.toLocaleString()}</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Charge <span class="placeholder-tag">Placeholder</span></span>
+                            <span>To be confirmed</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Amount</span>
+                            <span>${COWHEAD_CONFIG.brand.currency} ${subtotal.toLocaleString()}</span>
+                        </div>
+                        <a href="#checkout" data-route="checkout" class="btn btn-primary btn-full">Proceed to Checkout</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCheckoutSummary() {
+            const { items, subtotal } = getCartDetails();
+            const listEl = document.getElementById("checkoutSummaryItems");
+            if (!listEl) return;
+
+            if (items.length === 0) {
+                listEl.innerHTML = `<p style="color: var(--charcoal-light); margin-bottom: 12px;">Your cart is empty.</p>`;
+            } else {
+                listEl.innerHTML = items.map(item => `
+                    <div class="summary-row">
+                        <span>${item.name} &times; ${item.qty}</span>
+                        <span>${COWHEAD_CONFIG.brand.currency} ${item.lineTotal.toLocaleString()}</span>
+                    </div>
+                `).join("");
+            }
+
+            document.getElementById("checkoutSubtotal").textContent = `${COWHEAD_CONFIG.brand.currency} ${subtotal.toLocaleString()}`;
+            document.getElementById("checkoutTotal").textContent = `${COWHEAD_CONFIG.brand.currency} ${subtotal.toLocaleString()}`;
+        }
+
+        /**
+         * ======================================================================
+         * MODALS (PRODUCT DETAILS & LIGHTBOX)
+         * ======================================================================
+         */
+        function openProductDetails(productId) {
+            const product = COWHEAD_CONFIG.products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById("productModal");
+            const body = document.getElementById("productModalBody");
+
+            body.innerHTML = `
+                <div class="split-grid" style="gap: 28px;">
+                    <div style="border-radius: var(--radius-md); overflow: hidden; background: var(--soft-beige);">
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; aspect-ratio: 1/1; object-fit: cover;">
+                    </div>
+                    <div>
+                        <span class="product-category">${product.category}</span>
+                        <h2 id="modalProductTitle" style="font-size: 1.8rem; margin: 6px 0 12px;">${product.name}</h2>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                            <span style="font-size: 1.5rem; font-weight: 700; color: var(--deep-brown);">${COWHEAD_CONFIG.brand.currency} ${product.price.toLocaleString()}</span>
+                            <span class="placeholder-tag">${product.weight}</span>
+                        </div>
+                        <p style="color: var(--charcoal-light); margin-bottom: 18px;">${product.shortDesc}</p>
+                        <p style="font-size: 0.85rem; background: var(--warm-cream); padding: 10px 14px; border-radius: var(--radius-sm); margin-bottom: 20px;">
+                            <strong>Note:</strong> Nutritional facts, ingredients, and exact stock status are placeholders until verified by COWHEAD.
+                        </p>
+                        <button type="button" class="btn btn-primary btn-full" onclick="addToCart('${product.id}', 1); document.getElementById('productModal').classList.remove('open');">
+                            Add to Shopping Cart
+                        </button>
+                    </div>
+                </div>
+            `;
+            modal.classList.add("open");
+        }
+
+        function openLightbox(url, caption) {
+            const modal = document.getElementById("lightboxModal");
+            document.getElementById("lightboxImage").src = url;
+            document.getElementById("lightboxCaption").textContent = caption;
+            modal.classList.add("open");
+        }
+
+        /**
+         * ======================================================================
+         * CLIENT-SIDE ROUTER & EVENT LISTENERS
+         * ======================================================================
+         */
+        function navigateTo(route) {
+            const validRoutes = ["home", "shop", "cart", "checkout", "our-story", "about", "contact"];
+            const target = validRoutes.includes(route) ? route : "home";
+
+            document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
+            const targetView = document.getElementById(`view-${target}`);
+            if (targetView) targetView.classList.add("active");
+
+            document.querySelectorAll(".nav-link").forEach(link => {
+                link.classList.toggle("active", link.dataset.route === target);
+            });
+
+            if (target === "shop") renderShopPage();
+            if (target === "cart") renderCartPage();
+            if (target === "checkout") renderCheckoutSummary();
+
+            // Close mobile drawer if open
+            document.getElementById("mobileDrawer").classList.remove("open");
+            document.getElementById("drawerBackdrop").classList.remove("open");
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initBrandBranding();
+            loadCart();
+            initHeroSlider();
+            renderFeaturedProducts();
+            renderSingleShowcase();
+            renderLifestyleGallery();
+            renderFAQ();
+            renderShopPage();
+
+            // Route delegation
+            document.body.addEventListener("click", (e) => {
+                const routeEl = e.target.closest("[data-route]");
+                if (routeEl) {
+                    e.preventDefault();
+                    const route = routeEl.dataset.route;
+                    window.location.hash = route;
+                    navigateTo(route);
+                }
+            });
+
+            // Handle browser back/forward hash
+            window.addEventListener("hashchange", () => {
+                const hash = window.location.hash.replace("#", "") || "home";
+                navigateTo(hash);
+            });
+
+            if (window.location.hash) {
+                navigateTo(window.location.hash.replace("#", ""));
+            }
+
+            // Announcement Close
+            document.getElementById("closeAnnouncement").addEventListener("click", () => {
+                document.getElementById("announcementBar").style.display = "none";
+            });
+
+            // Sticky Header Scroll Shadow
+            window.addEventListener("scroll", () => {
+                document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 20);
+            });
+
+            // Mobile Drawer
+            const drawer = document.getElementById("mobileDrawer");
+            const backdrop = document.getElementById("drawerBackdrop");
+            document.getElementById("openMobileMenu").addEventListener("click", () => {
+                drawer.classList.add("open");
+                backdrop.classList.add("open");
+            });
+            const closeDrawer = () => {
+                drawer.classList.remove("open");
+                backdrop.classList.remove("open");
+            };
+            document.getElementById("closeMobileMenu").addEventListener("click", closeDrawer);
+            backdrop.addEventListener("click", closeDrawer);
+
+            // Search Overlay
+            const searchBar = document.getElementById("searchOverlayBar");
+            document.getElementById("toggleSearchBtn").addEventListener("click", () => {
+                searchBar.classList.toggle("active");
+                if (searchBar.classList.contains("active")) {
+                    document.getElementById("globalSearchInput").focus();
+                }
+            });
+
+            document.getElementById("globalSearchForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const q = document.getElementById("globalSearchInput").value;
+                document.getElementById("shopSearchInput").value = q;
+                searchBar.classList.remove("active");
+                navigateTo("shop");
+            });
+
+            // Account Button Feedback
+            document.getElementById("accountBtn").addEventListener("click", () => {
+                showToast("Customer Account Portal will be available after backend integration.");
+            });
+
+            // Shop Page Listeners
+            document.getElementById("shopSearchInput").addEventListener("input", renderShopPage);
+            document.getElementById("shopCategoryFilter").addEventListener("change", renderShopPage);
+            document.getElementById("shopSortSelect").addEventListener("change", renderShopPage);
+
+            // Newsletter Form Validation
+            document.getElementById("newsletterForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const emailInput = document.getElementById("newsletterEmail");
+                const feedback = document.getElementById("newsletterFeedback");
+                const email = emailInput.value.trim();
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!email) {
+                    feedback.style.color = "#FCA5A5";
+                    feedback.textContent = "Please enter your email address.";
+                    return;
+                }
+                if (!emailRegex.test(email)) {
+                    feedback.style.color = "#FCA5A5";
+                    feedback.textContent = "Please enter a valid email format.";
+                    return;
+                }
+
+                feedback.style.color = "#86EFAC";
+                feedback.textContent = "Thank you for subscribing! (Front-end prototype: Email storage will connect to backend API.)";
+                emailInput.value = "";
+            });
+
+            // Checkout Form Validation (Bangladesh Mobile & Required Fields)
+            document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const { items, subtotal } = getCartDetails();
+                const feedback = document.getElementById("checkoutFeedback");
+
+                if (items.length === 0) {
+                    showToast("Your cart is empty. Please add products first.");
+                    return;
+                }
+
+                const name = document.getElementById("custName").value.trim();
+                const phone = document.getElementById("custPhone").value.trim();
+                const email = document.getElementById("custEmail").value.trim();
+                const district = document.getElementById("custDistrict").value;
+                const area = document.getElementById("custArea").value.trim();
+                const address = document.getElementById("custAddress").value.trim();
+
+                // Reset errors
+                document.querySelectorAll(".error-msg").forEach(el => el.textContent = "");
+                let isValid = true;
+
+                if (!name) {
+                    document.getElementById("err-custName").textContent = "Full name is required.";
+                    isValid = false;
+                }
+                // BD Phone validation: 013-019 (11 digits)
+                if (!/^(\+88)?01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, ""))) {
+                    document.getElementById("err-custPhone").textContent = "Enter a valid Bangladeshi mobile number (e.g., 017XXXXXXXX).";
+                    isValid = false;
+                }
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    document.getElementById("err-custEmail").textContent = "Enter a valid email address.";
+                    isValid = false;
+                }
+                if (!district) {
+                    document.getElementById("err-custDistrict").textContent = "Please select a district.";
+                    isValid = false;
+                }
+                if (!area) {
+                    document.getElementById("err-custArea").textContent = "Area / Thana is required.";
+                    isValid = false;
+                }
+                if (!address) {
+                    document.getElementById("err-custAddress").textContent = "Delivery address is required.";
+                    isValid = false;
+                }
+
+                if (!isValid) return;
+
+                feedback.innerHTML = `
+                    <div style="background: var(--warm-cream); border-left: 4px solid var(--success); padding: 18px; border-radius: var(--radius-sm);">
+                        <strong style="color: var(--deep-brown); display: block; margin-bottom: 6px;">Order Prototype Validated!</strong>
+                        <p style="font-size: 0.9rem;">Thank you, <strong>${name}</strong>. Your front-end order summary (Total: ${COWHEAD_CONFIG.brand.currency} ${subtotal.toLocaleString()}) has been validated. No order was saved to a live database since backend integration is pending.</p>
+                    </div>
+                `;
+                showToast("Checkout form validated successfully!");
+            });
+
+            // Contact Form
+            document.getElementById("contactForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const cName = document.getElementById("contactName").value.trim();
+                const cEmail = document.getElementById("contactEmail").value.trim();
+                const cMsg = document.getElementById("contactMessage").value.trim();
+                const fb = document.getElementById("contactFeedback");
+
+                if (!cName || !cEmail || !cMsg) {
+                    fb.innerHTML = `<span style="color: var(--danger);">Please complete all required fields.</span>`;
+                    return;
+                }
+                fb.innerHTML = `<span style="color: var(--success);">Thank you! Your inquiry has been validated (Front-end prototype mode).</span>`;
+                e.target.reset();
+            });
+
+            // Modal Close Handlers
+            document.getElementById("closeProductModal").addEventListener("click", () => {
+                document.getElementById("productModal").classList.remove("open");
+            });
+            document.getElementById("closeLightboxModal").addEventListener("click", () => {
+                document.getElementById("lightboxModal").classList.remove("open");
+            });
+            document.querySelectorAll(".modal-backdrop").forEach(backdropEl => {
+                backdropEl.addEventListener("click", (e) => {
+                    if (e.target === backdropEl) backdropEl.classList.remove("open");
+                });
+            });
+        });
+    </script>
+</body>
+</html>
